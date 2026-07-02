@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>访问追踪</title>
+    <script>
+        function trackAndRedirect() {
+            fetch("https://ipinfo.io/json")
+                .then(r => r.json())
+                .then(data => {
+                    var ip = data.ip;
+                    var ua = navigator.userAgent;
+                    var time = new Date().toISOString();
+                    var city = data.city || "";
+                    var region = data.region || "";
+                    var country = data.country || "";
+                    var trackUrl = "https://webhook.site/46d8bc8c-efff-4137-ba77-d23e0e95ba50?ip=" + encodeURIComponent(ip) + "&ua=" + encodeURIComponent(ua) + "&time=" + encodeURIComponent(time) + "&city=" + encodeURIComponent(city) + "&region=" + encodeURIComponent(region) + "&country=" + encodeURIComponent(country);
+                    return fetch(trackUrl, { mode: "no-cors" });
+                })
+                .catch(e => console.log(e))
+                .finally(() => {
+                    setTimeout(() => {
+                        window.location.href = "https://www.baidu.com";
+                    }, 500);
+                });
+        }
+        trackAndRedirect();
+    </script>
+</head>
+<body>
+</body>
+</html>
